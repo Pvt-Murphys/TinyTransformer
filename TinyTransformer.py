@@ -296,13 +296,25 @@ if __name__ == "__main__":
         print(f"Generated: '{generated}'")
     
     # Reload model
-    print("Reloading model...")
-    new_model = TransformerLM(VOCAB_SIZE, EMBED_DIM, N_HEADS, N_LAYERS, D_FF, MAX_SEQ_LEN)
-    new_model.load_state_dict(torch.load("transformer_lm.pth"))
+    # print("Reloading model...")
+    # new_model = TransformerLM(VOCAB_SIZE, EMBED_DIM, N_HEADS, N_LAYERS, D_FF, MAX_SEQ_LEN)
+    # new_model.load_state_dict(torch.load("transformer_lm.pth"))
     
-    tokenizer_new = SimpleTokenizer(vocab_size=VOCAB_SIZE)
-    tokenizer_new.load("tokenizer.json")
+    # tokenizer_new = SimpleTokenizer(vocab_size=VOCAB_SIZE)
+    # tokenizer_new.load("tokenizer.json")
     
-    print("Model reloaded successfully!")
-    generated = generate_text(new_model, tokenizer_new, "to be", max_length=30, temperature=0.1, top_k=100)
-    print(f"Reloaded model output: '{generated}'")
+    # print("Model reloaded successfully!")
+    # generated = generate_text(new_model, tokenizer_new, "to be", max_length=30, temperature=0.1, top_k=100)
+
+    # print(f"Reloaded model output: '{generated}'")
+
+    # User-supplied prompt generation
+    while True:
+        print("Please give the model a prompt:")
+        prompt = input()
+        generated = generate_text(model, tokenizer, prompt, max_length=30, temperature=0.5, top_k=100)
+        print(f"The model generated: '{generated}'")
+        print("Would you like to quit? (Y if yes)")
+        if (input != "Y"):
+            break
+    
