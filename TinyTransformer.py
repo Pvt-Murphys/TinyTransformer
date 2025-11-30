@@ -315,6 +315,6 @@ if __name__ == "__main__":
         generated = generate_text(model, tokenizer, prompt, max_length=30, temperature=0.5, top_k=100)
         print(f"The model generated: '{generated}'")
         print("Would you like to quit? (Y if yes)")
-        if (input != "Y"):
+        if (input() == "Y"):
             break
     
